@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>千问多轮对话助手（纯前端）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <div class="brand__title">千问多轮对话助手</div>
+          <div class="brand__meta">模型：qwen3.6-plus · 纯前端 · 历史上下文随每次请求发送</div>
+        </div>
+        <div class="guide" role="note">
+          <div class="guide__title">使用说明</div>
+          <ol class="guide__list">
+            <li>从百炼控制台获取 API Key，粘贴到下方输入框。</li>
+            <li>输入消息并发送，即可连续对话；本页会在内存中保存本轮历史。</li>
+            <li>如浏览器限制直接打开本地文件的网络请求，请用任意静态托管方式打开此页面。</li>
+          </ol>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="panel panel--config" aria-label="配置">
+          <div class="row">
+            <label class="field">
+              <div class="field__label">API Key</div>
+              <div class="field__control">
+                <input
+                  id="apiKeyInput"
+                  class="input input--mono"
+                  type="password"
+                  inputmode="text"
+                  autocomplete="off"
+                  placeholder="sk-..."
+                  aria-describedby="securityHint"
+                />
+                <button id="toggleKeyBtn" class="btn btn--ghost" type="button">显示</button>
+              </div>
+              <div id="securityHint" class="hint">
+                Key 仅在当前页面内存中使用；不会上传到任何自建服务或存入数据库。
+              </div>
+            </label>
+          </div>
+          <div class="row row--actions">
+            <button id="downloadBtn" class="btn btn--ghost" type="button">下载对话记录</button>
+            <button id="clearBtn" class="btn btn--danger" type="button">清空聊天记录</button>
+            <div class="spacer"></div>
+            <div class="status">
+              <div id="loadingPill" class="pill pill--loading" hidden>
+                <span class="dot"></span>
+                <span>加载中…</span>
+              </div>
+              <div id="errorPill" class="pill pill--error" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--chat" aria-label="对话">
+          <div id="chatList" class="chat" role="log" aria-live="polite" aria-relevant="additions"></div>
+        </section>
+
+        <section class="panel panel--composer" aria-label="输入">
+          <label class="field">
+            <div class="field__label">你的消息</div>
+            <textarea
+              id="userInput"
+              class="textarea"
+              rows="4"
+              placeholder="Enter 发送，Shift+Enter 换行"
+              aria-label="用户输入"
+            ></textarea>
+          </label>
+          <div class="row row--send">
+            <button id="sendBtn" class="btn btn--primary" type="button">生成</button>
+            <div class="kbd">Enter 发送 · Shift+Enter 换行</div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__left">本项目仅由静态文件组成（HTML/CSS/JS），请求直接从浏览器发往百炼接口。</div>
+        <div class="footer__right">请勿在公共电脑或不可信环境中粘贴 API Key。</div>
+      </footer>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
